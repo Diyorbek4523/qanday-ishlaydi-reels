@@ -1,0 +1,44 @@
+{
+ "title": "Quyosh paneli qishda tok beradimi?",
+ "style": "3d",
+ "scene": "quyosh_qish",
+ "key": "A",
+ "exp": {
+  "uzunlik": "uzun",
+  "hook": "savol",
+  "birinchi_kadr": "matnli"
+ },
+ "follow_pill": true,
+ "scenes": [
+  {
+   "dur": 3.6,
+   "text": "QUYOSH PANELI|QISHDA *ISHLAYDIMI*?",
+   "say": "[curious] Quyosh paneli qishda va bulutli kunda tok beradimi?"
+  },
+  {
+   "dur": 3.6,
+   "say": "Panel yorug'likdan ishlaydi: yorug'lik kremniydagi elektronlarni harakatga keltiradi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[surprised] Sovuqda panel hatto samaraliroq: kremniy soviganda kuchlanish oshadi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Lekin qishda kun qisqa, quyosh past, shuning uchun kunlik tok kamroq bo'ladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Bulutli kunda ham sochilgan yorug'lik bilan panel ozroq tok beradi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Eng katta dushman qor: panelni qor bossa, tok deyarli to'xtaydi!"
+  },
+  {
+   "dur": 3.6,
+   "text": "*OBUNA* BO'LING|KEYINGISI:|MASHINA TORMOZI|QANDAY *ISHLAYDI*?",
+   "say": "[excited] Obuna bo'ling! Keyingi videoda: mashina tormozi qanday ishlaydi?"
+  }
+ ]
+}

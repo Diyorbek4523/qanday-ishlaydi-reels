@@ -1,0 +1,44 @@
+{
+ "title": "Elektr hisoblagich qanday sanaydi?",
+ "style": "3d",
+ "scene": "elektr_hisob",
+ "key": "A",
+ "exp": {
+  "uzunlik": "uzun",
+  "hook": "savol",
+  "birinchi_kadr": "matnli"
+ },
+ "follow_pill": true,
+ "scenes": [
+  {
+   "dur": 3.6,
+   "text": "ELEKTR HISOBLAGICH|QANDAY *SANAYDI*?",
+   "say": "[curious] Elektr hisoblagich tokni qanday sanaydi?"
+  },
+  {
+   "dur": 3.6,
+   "say": "Eski hisoblagichda ikki g'altak magnit maydon hosil qilib, alyuminiy diskni aylantiradi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Jihoz ko'p yoqilsa, disk tezroq aylanadi va raqamlar oshadi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Yangi hisoblagichda disk yo'q: mikrosxema tok va kuchlanishni har soniyada minglab marta o'lchaydi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Har sarflangan ulushda qizil chiroq bir marta miltillaydi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[surprised] Hammasi o'chiq bo'lsa ham? Muzlatkich, router va kutish rejimidagi televizor ham tok yeydi!"
+  },
+  {
+   "dur": 3.6,
+   "text": "*OBUNA* BO'LING|KEYINGISI:|QUYOSH PANELI|QISHDA *ISHLAYDIMI*?",
+   "say": "[excited] Obuna bo'ling! Keyingi videoda: quyosh paneli qishda tok beradimi?"
+  }
+ ]
+}
