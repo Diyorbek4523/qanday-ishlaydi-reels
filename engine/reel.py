@@ -332,7 +332,7 @@ def background():
 
 # ---------- music: soft pad + pluck arpeggio + whoosh at cuts ----------
 NOTE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
-def music(dur, cuts, key='A', sr=44100):
+def music(dur, cuts, key='A', sr=44100, loop=False):
     n = int(dur * sr); tt = np.arange(n) / sr; out = np.zeros(n); root = 57 + NOTE[key] - 9  # A3 = 57
     prog = [(0, 3, 7), (-4, 0, 3), (3, 7, 10), (-2, 2, 5)]  # i VI III VII
     hz = lambda m: 440 * 2 ** ((m - 69) / 12); bar = 2.4
@@ -357,7 +357,8 @@ def music(dur, cuts, key='A', sr=44100):
         if a_ >= n: continue
         nz = rng.standard_normal(b_ - a_); nz = np.convolve(nz, np.ones(12) / 12, 'same'); lt = np.linspace(0, 1, b_ - a_)
         out[a_:b_] += .12 * nz * np.sin(np.pi * lt) ** 2
-    fade = np.minimum(1, np.minimum(tt / .3, (dur - tt) / 1.2)); out *= fade
+    fin, fout = (.02, .02) if loop else (.3, 1.2)  # loop reels: no audible ending, the track runs into the restart
+    fade = np.minimum(1, np.minimum(tt / fin, (dur - tt) / fout)); out *= fade
     out = np.tanh(out * 1.4) / np.tanh(1.4) * .8
     return (out * 32767).astype(np.int16), sr
 
@@ -393,14 +394,14 @@ def voice_take(S, cache, sr=44100):
         marks.append(t0[min(pos, len(t0) - 1)] if x else None); pos += len(x) + 1 if x else 0
     return pcm.astype(np.float64) / 32768, marks, t1[-1]
 
-def fit_scenes(scenes, marks, end):
+def fit_scenes(scenes, marks, end, tail=TAIL):
     """Each scene lasts from its first word to the next scene's first word (LEAD before the first, TAIL after the last)."""
     starts, t = [], 0.
     for i, sc in enumerate(scenes):
         starts.append(t)
         nxt = next((m for m in marks[i + 1:] if m is not None), None)
         if marks[i] is None: t += sc['dur']
-        elif nxt is None: t += end - marks[i] + TAIL + (LEAD if i == 0 else 0)
+        elif nxt is None: t += end - marks[i] + tail + (LEAD if i == 0 else 0)
         else: t += nxt - marks[i] + (LEAD if i == 0 else 0)
     return np.array(starts + [t])
 

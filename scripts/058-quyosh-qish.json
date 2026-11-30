@@ -6,7 +6,8 @@
  "exp": {
   "uzunlik": "uzun",
   "hook": "savol",
-  "birinchi_kadr": "matnli"
+  "birinchi_kadr": "matnli",
+  "oxiri": "loop"
  },
  "follow_pill": true,
  "scenes": [
@@ -37,8 +38,8 @@
   },
   {
    "dur": 3.6,
-   "text": "*OBUNA* BO'LING|KEYINGISI:|MASHINA TORMOZI|QANDAY *ISHLAYDI*?",
-   "say": "[excited] Obuna bo'ling! Keyingi videoda: mashina tormozi qanday ishlaydi?"
+   "say": "[whispers] Qorni tozalasangiz, qishda ham tok bor. Endi bilasiz,"
   }
- ]
+ ],
+ "loop": true
 }

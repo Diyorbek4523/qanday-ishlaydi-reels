@@ -8,6 +8,8 @@ Script: {"title", "scene": "<scenes/*.py name>", "key", "voice": {..., "settings
 Scene 1 "text" is the hook title on top; the last scene's "text" is the end card (its words are not captioned).
 Client samples may set "tag" (top label, default QANDAY ISHLAYDI?) and "handle" (under the end card, default @qanday_ishlaydi.uz).
 --preview renders one half-size still from the middle of every shot into out/<name>_preview.png instead of the video.
+"loop": true (2026-11-29 test): no end card and no outro - the last line is a normal fact, captions run to the end, the music does not fade
+and the last LOOP_S seconds dissolve into the first frame, so the reel restarts seamlessly and nothing tells the viewer it is over.
 """
 import json, os, re, shutil, subprocess, sys, wave
 import numpy as np
@@ -17,7 +19,7 @@ from PIL import Image
 
 BLENDER = os.environ.get('BLENDER', r'C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe')
 PILL = r"+ OBUNA BO'LING\N{\fs38}HAR KUNI YANGI SIR"  # 2026-11-08: follow rate fell to 0.11% - say why to follow
-FPS = 30; YEL = r'{\c&H33CCFF&}'  # ASS colours are BGR: accent (255, 204, 51)
+FPS = 30; LOOP_S = .4; YEL = r'{\c&H33CCFF&}'  # ASS colours are BGR: accent (255, 204, 51)
 
 def words(meta):
     """(word, start, end) from the ElevenLabs character alignment, skipping [tags]."""
@@ -55,10 +57,10 @@ Style: Pill,{font},52,&H00141414,&H00FFFFFF,&H0033CCFF,&H0033CCFF,0,0,0,0,100,10
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    ev, sc = [], S['scenes']; end_t = starts[-2]
+    ev, sc = [], S['scenes']; end_t = starts[-1] if S.get('loop') else starts[-2]
     ev.append(f'Dialogue: 1,{ts(0)},{ts(starts[-1])},Tag,,0,0,0,,{S.get("tag", "QANDAY ISHLAYDI?")}')
     if sc[0].get('text'): ev.append(f'Dialogue: 1,{ts(0)},{ts(starts[1])},Hook,,0,0,0,,{{\\fad(120,0)}}{styled(sc[0]["text"])}')
-    if sc[-1].get('text'): ev.append(f'Dialogue: 1,{ts(end_t)},{ts(starts[-1])},End,,0,0,0,,{{\\fad(150,0)}}{styled(sc[-1]["text"])}\\N{{\\fs44\\c&HD0D0D0&}}{S.get("handle", "@qanday_ishlaydi.uz")}')
+    if sc[-1].get('text') and not S.get('loop'): ev.append(f'Dialogue: 1,{ts(end_t)},{ts(starts[-1])},End,,0,0,0,,{{\\fad(150,0)}}{styled(sc[-1]["text"])}\\N{{\\fs44\\c&HD0D0D0&}}{S.get("handle", "@qanday_ishlaydi.uz")}')
     if S.get('follow_pill') and len(starts) > 3:  # silent follow prompt mid-video: most viewers leave before the end card (2026-11-05)
         ev.append(f'Dialogue: 1,{ts(starts[1] + 1)},{ts(starts[1] + 5)},Pill,,0,0,0,,{{\\fad(150,150)}}{S.get("pill", PILL)}')
     ws = [(w.upper(), a + reel.LEAD, b + reel.LEAD) for w, a, b in ws if a + reel.LEAD < end_t - .05]
@@ -76,9 +78,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ev.append(f'Dialogue: 0,{ts(a)},{ts(e)},Cap,,0,0,0,,{txt}')
     open(path, 'w', encoding='utf-8').write(head + '\n'.join(ev) + '\n')
 
+def loop_frames(work):
+    """Dissolve the last LOOP_S seconds into the first frame (smoothstep), so frame N-1 -> frame 0 has no visible jump."""
+    fs = sorted(f for f in os.listdir(work) if re.fullmatch(r'f_\d{4}\.png', f)); k = min(int(LOOP_S * FPS), len(fs) // 4)
+    first = Image.open(os.path.join(work, fs[0])).convert('RGB')
+    for j, f in enumerate(fs[-k:]):
+        a = (j + 1) / (k + 1); a = a * a * (3 - 2 * a); p = os.path.join(work, f)
+        Image.blend(Image.open(p).convert('RGB'), first, a).save(p)
+
 def main(script_path, out, preview=False):
     S = json.load(open(script_path, encoding='utf-8')); scenes = S['scenes']; base = os.path.splitext(os.path.abspath(script_path))[0]
-    vo, marks, vend = reel.voice_take(S, base); starts = reel.fit_scenes(scenes, marks, vend); dur = float(starts[-1])
+    vo, marks, vend = reel.voice_take(S, base); starts = reel.fit_scenes(scenes, marks, vend, *([.35] if S.get('loop') else [])); dur = float(starts[-1])
     work = os.path.abspath(out.rsplit('.', 1)[0] + '_work'); os.makedirs(work, exist_ok=True)
     cfg = {'starts': [float(x) for x in starts], 'preview': preview}
     if preview: cfg['frames'] = [int((a + b) / 2 * FPS) for a, b in zip(starts[:-1], starts[1:])]
@@ -92,7 +102,8 @@ def main(script_path, out, preview=False):
         sheet = Image.new('RGB', (270 * len(ims), 480))
         for i, im in enumerate(ims): sheet.paste(im, (270 * i, 0))
         p = out.rsplit('.', 1)[0] + '_preview.png'; sheet.save(p); print(p, round(dur, 2), 's'); return
-    pcm, sr = reel.music(dur, list(starts[1:-1]), S.get('key', 'A'))
+    if S.get('loop'): loop_frames(work)
+    pcm, sr = reel.music(dur, list(starts[1:-1]), S.get('key', 'A'), loop=bool(S.get('loop')))
     pcm = (reel.mix_voice(pcm / 32767, vo, sr) * 32767).astype(np.int16)
     with wave.open(os.path.join(work, 'audio.wav'), 'wb') as w_: w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(sr); w_.writeframes(pcm.tobytes())
     captions(words(json.load(open(base + '.voice.json', encoding='utf-8'))), starts, S, os.path.join(work, 'caps.ass'))
