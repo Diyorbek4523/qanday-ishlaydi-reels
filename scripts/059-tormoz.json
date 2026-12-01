@@ -1,0 +1,18 @@
+{
+ "title": "Mashina tormozi qanday ishlaydi?",
+ "style": "3d",
+ "scene": "tormoz",
+ "key": "B",
+ "exp": {"uzunlik": "uzun", "hook": "savol", "birinchi_kadr": "matnli", "oxiri": "loop"},
+ "follow_pill": true,
+ "scenes": [
+  {"dur": 3.6, "text": "TORMOZ NEGA|*G'ICHIRLAYDI*?", "say": "[curious] Mashina tormozi qanday ishlaydi va nega g'ichirlaydi?"},
+  {"dur": 3.6, "say": "Pedalni bossangiz, porshen tormoz suyuqligini trubkaga itaradi."},
+  {"dur": 3.6, "say": "[surprised] Suyuqlik siqilmaydi, shuning uchun oyog'ingiz kuchi bir zumda g'ildirakka yetib boradi."},
+  {"dur": 3.6, "say": "U yerda support ichidagi porshen kolodkalarni aylanayotgan diskka qisadi."},
+  {"dur": 3.6, "say": "Ishqalanish harakatni issiqlikka aylantiradi: disk qiziydi, g'ildirak sekinlashadi."},
+  {"dur": 3.6, "say": "[whispers] Kolodka yeyilib yupqalashsa, undagi kichik metall til diskka tegib, ataylab g'ichirlaydi."},
+  {"dur": 3.6, "say": "[whispers] Bu kolodkani almashtirish vaqti degani. Endi bilasiz,"}
+ ],
+ "loop": true
+}

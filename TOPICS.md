@@ -64,7 +64,7 @@
 - [x] KIR YUVISH MASHINASI nega sakraydi va kir qanday siqiladi? (sentrifuga, muvozanat; uydagi muammo, 25.11) — 055 (27.11 21:00)
 - [x] Konditsioner nega tomchilaydi va filtrini nega tozalash kerak? (kondensat, drenaj; konditsioner mijozlari portfoliosi, 25.11)
 - [x] ELEKTR HISOBLAGICH qanday sanaydi va nega ba'zan "aylanadi"? (o'lchov, yashirin iste'mol; uydagi muammo, 26.11) — 057 (29.11 18:00)
-- [ ] Mashina TORMOZI qanday ishlaydi va nega "g'ichirlaydi"? (gidravlika, kolodka yeyilishi; avtoservis portfoliosi, 27.11)
+- [x] Mashina TORMOZI qanday ishlaydi va nega "g'ichirlaydi"? (gidravlika, kolodka yeyilishi; avtoservis portfoliosi, 27.11)
 - [x] QUYOSH PANELI qishda va bulutli kunda tok beradimi? (sovuqda samaradorlik, diffuz yorug'lik; quyosh paneli portfoliosi, 27.11) — 058 (01.12 12:00, 7-sinov B loop)
 - [ ] ISITISH KOTYOLI uyni qanday isitadi va nega "pishillaydi"? (yonish kamerasi, nasos, havo tiqini; santexnika portfoliosi, 28.11)
 - [ ] AVTOMAT KOROBKA ichida nima bo'ladi? (gidrotransformator, planetar uzatma; avtoservis portfoliosi, 28.11)
