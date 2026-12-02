@@ -66,5 +66,5 @@
 - [x] ELEKTR HISOBLAGICH qanday sanaydi va nega ba'zan "aylanadi"? (o'lchov, yashirin iste'mol; uydagi muammo, 26.11) — 057 (29.11 18:00)
 - [x] Mashina TORMOZI qanday ishlaydi va nega "g'ichirlaydi"? (gidravlika, kolodka yeyilishi; avtoservis portfoliosi, 27.11)
 - [x] QUYOSH PANELI qishda va bulutli kunda tok beradimi? (sovuqda samaradorlik, diffuz yorug'lik; quyosh paneli portfoliosi, 27.11) — 058 (01.12 12:00, 7-sinov B loop)
-- [ ] ISITISH KOTYOLI uyni qanday isitadi va nega "pishillaydi"? (yonish kamerasi, nasos, havo tiqini; santexnika portfoliosi, 28.11)
+- [x] ISITISH KOTYOLI uyni qanday isitadi va nega "pishillaydi"? (yonish kamerasi, nasos, havo tiqini; santexnika portfoliosi, 28.11)
 - [ ] AVTOMAT KOROBKA ichida nima bo'ladi? (gidrotransformator, planetar uzatma; avtoservis portfoliosi, 28.11)

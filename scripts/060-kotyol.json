@@ -1,0 +1,18 @@
+{
+ "title": "Isitish kotyoli uyni qanday isitadi?",
+ "style": "3d",
+ "scene": "kotyol",
+ "key": "B",
+ "exp": {"uzunlik": "uzun", "hook": "savol", "birinchi_kadr": "matnli", "oxiri": "loop"},
+ "follow_pill": true,
+ "scenes": [
+  {"dur": 3.6, "text": "KOTYOL UYNI|QANDAY *ISITADI*?", "say": "[curious] Isitish kotyoli uyni qanday isitadi va nega pishillaydi?"},
+  {"dur": 3.6, "say": "Kotyol ichida gaz yonadi, alanga ustidagi mis trubkada suv qiziydi."},
+  {"dur": 3.6, "say": "Nasos shu issiq suvni trubkalar orqali har bir radiatorga haydaydi."},
+  {"dur": 3.6, "say": "[surprised] Radiator issiqni xonaga beradi, iliq havo esa yuqoriga ko'tariladi."},
+  {"dur": 3.6, "say": "Sovigan suv kotyolga qaytib, yana isitiladi: halqa to'xtovsiz aylanadi."},
+  {"dur": 3.6, "say": "[whispers] Pishillash esa trubkada qolgan havo. Radiatordagi kichik kranni ochsangiz, tinchiydi."},
+  {"dur": 3.6, "say": "[whispers] Gaz, nasos va suv. Endi bilasiz,"}
+ ],
+ "loop": true
+}
