@@ -34,7 +34,7 @@
 - [x] BANKA qopqog'i (solenye, murabbo) nega ochilganda chirt etadi? (ichkarida vakuum, qopqoq botig'i; kundalik buyum siri)
 - [x] DOMOFON kaliti eshikni qanday ochadi? (kichik chip, radio, o'quvchi; qulf turidagi mavzu, 73% hook edi)
 - [x] Avtomat (elektr) PROBKA qanday "uriladi"? (bimetall + elektromagnit; kundalik mexanik sir)
-- [ ] GAZ HISOBLAGICH qanday sanaydi? (membranali kameralar to'lib-bo'shaydi)
+- [x] GAZ HISOBLAGICH qanday sanaydi? (membranali kameralar to'lib-bo'shaydi)
 - [x] Muzlatkich ESHIGI nega o'zi yopishib qoladi? (rezina ichidagi magnit tasma)
 - [x] Oshxona/unitaz SIFONI nega hid o'tkazmaydi? (U-tirsakdagi suv to'sig'i; kundalik mexanik sir, 07.11)
 - [x] GAZLI SUV shishasi ochilganda nega vishillaydi? (bosim ostida erigan CO2 chiqadi; kundalik sir, 07.11)

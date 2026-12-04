@@ -1,0 +1,45 @@
+{
+ "title": "Gaz hisoblagich qanday sanaydi?",
+ "style": "3d",
+ "scene": "gaz_hisob",
+ "key": "B",
+ "exp": {
+  "uzunlik": "uzun",
+  "hook": "savol",
+  "birinchi_kadr": "matnli",
+  "oxiri": "loop"
+ },
+ "follow_pill": true,
+ "scenes": [
+  {
+   "dur": 3.6,
+   "text": "GAZ HISOBLAGICH|QANDAY *SANAYDI*?",
+   "say": "[curious] Gaz hisoblagich gazni qanday sanaydi, ichida nima bor?"
+  },
+  {
+   "dur": 3.6,
+   "say": "Ichida ikkita kamera bor, har birini yumshoq membrana ikkiga bo'ladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Gaz bir tomonni to'ldirib membranani itaradi, narigi tomondagisi trubaga chiqadi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[surprised] Keyin klapanlar yo'lni almashtiradi: xuddi o'pkadek nafas oladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Membranalar valni, val esa raqamli barabanlarni aylantiradi. Har nafas bir xil hajm."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Hamma asboblar o'chiq-u, qizil raqam baribir aylansa, gaz sizyapti."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Membrana, klapan va baraban. Endi bilasiz,"
+  }
+ ],
+ "loop": true
+}
