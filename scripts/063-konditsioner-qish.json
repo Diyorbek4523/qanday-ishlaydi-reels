@@ -1,0 +1,45 @@
+{
+ "title": "Konditsioner qishda qanday isitadi?",
+ "style": "3d",
+ "scene": "kond_qish",
+ "key": "A",
+ "exp": {
+  "uzunlik": "uzun",
+  "hook": "savol",
+  "birinchi_kadr": "matnli",
+  "oxiri": "cta"
+ },
+ "follow_pill": true,
+ "scenes": [
+  {
+   "dur": 3.6,
+   "text": "KONDITSIONER|QISHDA *ISITADIMI*?",
+   "say": "[curious] Konditsioner qishda qanday isitadi? Tashqarida sovuq-ku."
+  },
+  {
+   "dur": 3.6,
+   "say": "To'rt yo'lli klapan freon yo'nalishini teskari buradi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[surprised] Tashqi blokda freon havodan ham sovuq, shuning uchun sovuq havodan ham issiqlik oladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Kompressor uni siqib qizdiradi, ichki blok issiqni xonaga puflaydi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Bir kilovatt tokka uch kilovattcha issiqlik: issiqni yasamaydi, ko'chiradi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Qattiq sovuqda tashqi blok muzlaydi va eritish uchun to'xtaydi. Shunda kuchsizlanadi."
+  },
+  {
+   "dur": 3.6,
+   "text": "*OBUNA* BO'LING|KEYINGISI:|SUV ISITGICH",
+   "say": "[excited] Obuna bo'ling! Keyingi videoda: suv isitgichda nega ohak bosadi?"
+  }
+ ]
+}
