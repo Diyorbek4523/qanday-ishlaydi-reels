@@ -1,0 +1,45 @@
+{
+ "title": "Issiq pol qanday isitadi?",
+ "style": "3d",
+ "scene": "issiqpol",
+ "key": "B",
+ "exp": {
+  "uzunlik": "uzun",
+  "hook": "savol",
+  "birinchi_kadr": "matnli",
+  "oxiri": "loop"
+ },
+ "follow_pill": true,
+ "scenes": [
+  {
+   "dur": 3.6,
+   "text": "ISSIQ POL|QANDAY *ISITADI*?",
+   "say": "[curious] Issiq pol qanday isitadi va nega oyoqqa iliq?"
+  },
+  {
+   "dur": 3.6,
+   "say": "Plitka ostida, beton ichida quvur ilon izi bo'lib yotadi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Devordagi kollektor kotyoldan kelgan iliq suvni halqalarga bo'ladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "Suv quvurda aylanib, issiqni betonga beradi va sovib qaytadi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[surprised] Suv atigi o'ttiz besh, qirq daraja. Lekin butun pol isiydi, issiq pastdan bir tekis ko'tariladi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Elektr polda esa suv o'rniga kabel qiziydi."
+  },
+  {
+   "dur": 3.6,
+   "say": "[whispers] Quvur, beton va past harorat. Endi bilasiz,"
+  }
+ ],
+ "loop": true
+}

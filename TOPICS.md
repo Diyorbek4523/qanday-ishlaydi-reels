@@ -68,5 +68,6 @@
 - [x] QUYOSH PANELI qishda va bulutli kunda tok beradimi? (sovuqda samaradorlik, diffuz yorug'lik; quyosh paneli portfoliosi, 27.11) — 058 (01.12 12:00, 7-sinov B loop)
 - [x] ISITISH KOTYOLI uyni qanday isitadi va nega "pishillaydi"? (yonish kamerasi, nasos, havo tiqini; santexnika portfoliosi, 28.11)
 - [ ] AVTOMAT KOROBKA ichida nima bo'ladi? (gidrotransformator, planetar uzatma; avtoservis portfoliosi, 28.11)
-- [ ] ISSIQ POL (suvli/elektr) qanday isitadi va nega oyoqqa iliq? (quvurlar halqasi, kollektor, termostat; santexnika portfoliosi, 02.12)
+- [x] 062 ISSIQ POL (suvli/elektr) qanday isitadi va nega oyoqqa iliq? (quvurlar halqasi, kollektor, termostat; santexnika portfoliosi, 02.12)
 - [ ] KONDITSIONER qishda qanday isitadi va sovuqda nega kuchsizlanadi? (teskari klapan, issiqlik nasosi; konditsioner mijozlari portfoliosi, 02.12)
+- [ ] SUV ISITGICH (boyler) qanday ishlaydi va nega ichida ohak bosadi? (TEN, termostat, magniy anod; santexnika portfoliosi, 05.12)
